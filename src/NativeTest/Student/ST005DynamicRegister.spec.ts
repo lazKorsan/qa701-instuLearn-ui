@@ -65,7 +65,23 @@ test('ST005DynamicRegister TC01', async ({page}) => {
     await page.getByRole('checkbox', {name: 'I agree with terms & rules'}).check({force: true});
     await page.getByRole('button', {name: 'Signup'}).click();
 
-    await expect(page.getByText('Transform Your Future with InstuLearn... InstuLearn is a comprehensive')).toBeVisible();
+    if (userTypeIndex <= 40) {
+
+        await expect(page.getByRole('link', { name: 'Become instructor' })).toBeVisible();
+        console.log('Become instructor butonu gorunur')
+
+
+    } else if (userTypeIndex <= 90) {
+
+        await expect(page.getByRole('link', { name: 'Create a new course' })).toBeVisible();
+        console.log('Create a new course butonu gorunur')
+
+    } else {
+        await expect(page.getByRole('link', { name: 'Create a new course' })).toBeVisible();
+        console.log('Create a new course butonu gorunur')
+    }
+
+
 
     AccountStorageHelper.saveAccount(
         role,
