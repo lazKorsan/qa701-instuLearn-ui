@@ -13,7 +13,8 @@ echo 4. Practice Expandtesting
 echo 5. Demo Web Shop
 echo 6. Demo Blaze
 echo 7. Demoqa
-echo 8. Driver Bosta
+echo 8. automationexercise
+echo 9. Driver Bosta
 echo 0. Cikis
 echo.
 echo ================================================================
@@ -29,6 +30,7 @@ if "%secim%"=="5" goto codegen5
 if "%secim%"=="6" goto codegen6
 if "%secim%"=="7" goto codegen7
 if "%secim%"=="8" goto codegen8
+if "%secim%"=="9" goto codegen9
 if "%secim%"=="0" goto exit
 
 echo Gecersiz secim!
@@ -108,6 +110,16 @@ pause
 goto menu
 
 :codegen8
+echo.
+echo Calistiriliyor: https://automationexercise.com/
+echo ------------------------------------------------
+npx playwright codegen https://automationexercise.com/
+echo ------------------------------------------------
+echo Komut tamamlandi!
+pause
+goto menu
+
+:codegen9
 echo.
 echo Calistiriliyor: Driver Bosta
 echo ------------------------------------------------
