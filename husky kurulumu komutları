@@ -1,0 +1,9 @@
+npm install --save-dev husky
+npx husky init
+
+sonrasında pre-commit dosyasının içeriği değiştirilemli
+npx tsc --noEmit
+
+
+yada şu komut kullanilabilir.
+npm run typecheck
