@@ -1,6 +1,8 @@
 
 # qa801-instulearn-ui
 
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/lazkorsan/qa101-instulearn-ui?utm_source=readme&utm_medium=badge)
+
 Playwright + TypeScript ile yazılmış UI test otomasyon framework'ü.
 Test edilen site: **https://qa.instulearn.com/**
 

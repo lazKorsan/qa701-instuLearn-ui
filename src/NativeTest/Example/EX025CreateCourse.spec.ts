@@ -1,14 +1,94 @@
-import {test, expect} from '@playwright/test';
+import {test, expect, Locator} from '@playwright/test';
 import path from "path";
 import {AccountStorageHelper} from "../../utils/AccountStorageHelper";
 
+
 test('EX025CreateCourseTC01', async ({page}) => {
+
+
     await page.goto('https://qa.instulearn.com/');
     await expect(page.getByRole('link', {name: 'site logo'})).toBeVisible();
     await page.getByRole('link', {name: 'Register'}).click();
+
+    const locator = page.getByRole('link', {name: 'site logo'});
+
+    await locator.evaluate((el) => {
+        el.style.position = el.style.position || 'relative';
+
+        const dot = document.createElement('span');
+        Object.assign(dot.style, {
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            width: '12px',
+            height: '12px',
+            background: 'red',
+            borderRadius: '50%',
+            transform: 'translate(-50%, -50%)',
+            pointerEvents: 'none',
+            zIndex: '9999',
+        });
+
+        el.appendChild(dot);
+    });
+
+
     await expect(page.getByRole('link', {name: 'site logo'})).toBeVisible();
-    await page.getByText('Instructor', {exact: true}).click();
+    await page.getByText('Instructor', {exact: true}).click(
+
+
+    );
+
+    const style='position: absolute; top: 50%; left: 50%; width: 12px; height: 12px; background: red; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 9999;'
+
+    await page.getByText('Instructor', { exact: true }).highlight({
+        style
+    });
+
+    // todo ==========================================================
+    const locator2 = page.getByText('Instructor', { exact: true });
+
+    await locator2.evaluate((el) => {
+        el.style.position = el.style.position || 'relative';
+
+        const dot = document.createElement('span');
+        Object.assign(dot.style, {
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            width: '12px',
+            height: '12px',
+            background: 'red',
+            borderRadius: '50%',
+            transform: 'translate(-50%, -50%)',
+            pointerEvents: 'none',
+            zIndex: '9999',
+        });
+
+        el.appendChild(dot);
+    });
+    // todo ====================================================================
     await page.getByText('Instructor', {exact: true}).check();
+    await page.getByRole('textbox', {name: 'Email :'}).evaluate((el) => {
+        el.style.position = el.style.position || 'relative';
+
+        const dot = document.createElement('span');
+        Object.assign(dot.style, {
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            width: '12px',
+            height: '12px',
+            background: 'red',
+            borderRadius: '50%',
+            transform: 'translate(-50%, -50%)',
+            pointerEvents: 'none',
+            zIndex: '9999',
+        });
+
+        el.appendChild(dot);
+    });
+
     await page.getByRole('textbox', {name: 'Email :'}).click();
 
     const mailID = Math.floor(Math.random() * 9999999) + 111111;
@@ -16,7 +96,10 @@ test('EX025CreateCourseTC01', async ({page}) => {
 
 
     await page.getByRole('textbox', {name: 'Email :'}).fill(mail);
-    await page.getByRole('textbox').nth(2).click();
+    await page.getByRole('textbox').nth(2).click(
+
+
+    );
     await page.getByRole('textbox').nth(2).fill('ahmet');
 
     await page.getByRole('textbox', {name: 'Password:', exact: true}).fill('Query.2026!');
@@ -24,6 +107,25 @@ test('EX025CreateCourseTC01', async ({page}) => {
     await page.getByRole('textbox', {name: 'Retype Password:'}).fill('Query.2026!');
 
     await page.getByRole('checkbox', {name: 'I agree with terms & rules'}).check({force: true});
+    await page.getByRole('button', {name: 'Signup'}).evaluate((el) => {
+        el.style.position = el.style.position || 'relative';
+
+        const dot = document.createElement('span');
+        Object.assign(dot.style, {
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            width: '12px',
+            height: '12px',
+            background: 'red',
+            borderRadius: '50%',
+            transform: 'translate(-50%, -50%)',
+            pointerEvents: 'none',
+            zIndex: '9999',
+        });
+
+        el.appendChild(dot);
+    });
     await page.getByRole('button', {name: 'Signup'}).click();
 
     AccountStorageHelper.saveAccount(
@@ -77,3 +179,23 @@ test('EX025CreateCourseTC01', async ({page}) => {
     await page.getByRole('textbox').nth(5).fill('online education');
     await page.getByRole('button', {name: 'Next'}).click();
 });
+
+async function highlightCenter(locator: Locator, color = 'red', size = '12px') {
+    await locator.evaluate((el, { color, size }) => {
+        const rect = el.getBoundingClientRect();
+        const dot = document.createElement('span');
+        Object.assign(dot.style, {
+            position: 'fixed',
+            top: `${rect.top + rect.height / 2}px`,
+            left: `${rect.left + rect.width / 2}px`,
+            width: size,
+            height: size,
+            background: color,
+            borderRadius: '50%',
+            transform: 'translate(-50%, -50%)',
+            pointerEvents: 'none',
+            zIndex: '9999',
+        });
+        document.body.appendChild(dot);
+    }, { color, size });
+}
